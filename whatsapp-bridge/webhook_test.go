@@ -37,7 +37,7 @@ func TestWebhookOutboxPersistsAndRetries(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer outbox.db.Close()
+	defer func() { _ = outbox.db.Close() }()
 
 	payload := WebhookPayload{MessageID: "message-1", ChatJID: "chat-1", Sender: "sender", Content: "evidence"}
 	if err := outbox.enqueue(payload); err != nil {
@@ -76,7 +76,7 @@ func TestWebhookOutboxDoesNotRequeueDeliveredObservation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer outbox.db.Close()
+	defer func() { _ = outbox.db.Close() }()
 
 	payload := WebhookPayload{MessageID: "message-1", ChatJID: "chat-1", Content: "first"}
 	if err := outbox.enqueue(payload); err != nil {
