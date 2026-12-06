@@ -90,7 +90,6 @@ jobs:
 
       - name: Audit dependencies
         run: pip-audit
-        continue-on-error: true
 
   bandit:
     name: Bandit Security Scan
@@ -127,4 +126,3 @@ jobs:
         run: |
           cd whatsapp-bridge
           govulncheck ./...
-        continue-on-error: true
