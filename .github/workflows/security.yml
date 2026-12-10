@@ -54,7 +54,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.27.1"
+          go-version: "1.27.4"
           cache-dependency-path: whatsapp-bridge/go.sum
 
       - name: Initialize CodeQL
@@ -79,7 +79,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install pip-audit
-        run: pip install pip-audit
+        # setuptools ships with the runner's Python, not with this project;
+        # upgrade it so the audit reports on the project's dependencies.
+        run: pip install --upgrade pip setuptools pip-audit
 
       - name: Install package dependencies
         run: |
@@ -88,7 +90,6 @@ jobs:
 
       - name: Audit dependencies
         run: pip-audit
-        continue-on-error: true
 
   bandit:
     name: Bandit Security Scan
@@ -115,7 +116,7 @@ jobs:
 
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.27.1"
+          go-version: "1.27.4"
           cache-dependency-path: whatsapp-bridge/go.sum
 
       - name: Install govulncheck
@@ -125,4 +126,3 @@ jobs:
         run: |
           cd whatsapp-bridge
           govulncheck ./...
-        continue-on-error: true
